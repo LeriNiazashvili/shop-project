@@ -1,0 +1,61 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+  <meta charset="UTF-8">
+  <title>{% block title %}{{ page_title|default:"მაღაზია" }}{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+  <div>
+    <a href="{% url 'home' %}">Home</a> |
+    <a href="{% url 'home' %}">Shop</a> |
+    <a href="{% url 'discounted_products' %}">Discounted</a> |
+    <a href="#">Shop Cart</a> |
+    <a href="#">Checkout</a> |
+    <a href="#">Contact</a> |
+    {% if user.is_authenticated %}
+      <a href="{% url 'profile' %}">{{ user.username }}</a> |
+      <a href="{% url 'logout' %}">გასვლა</a>
+    {% else %}
+      <a href="{% url 'login' %}">შესვლა</a> |
+      <a href="{% url 'register' %}">რეგისტრაცია</a>
+    {% endif %}
+  </div>
+
+  <hr>
+
+  <table border="0" cellpadding="10">
+    <tr>
+      <td valign="top" width="220">
+
+        <b>კატეგორიები</b>
+        <ul>
+          <li><a href="{% url 'home' %}">ყველა პროდუქტი</a></li>
+          {% for cat in categories %}
+          <li><a href="{% url 'category_products' cat.id %}">{{ cat.name }} ({{ cat.product_count }})</a></li>
+          {% endfor %}
+        </ul>
+
+        <b>ბოლოს დამატებული</b>
+        <ul>
+          {% for p in latest_products %}
+          <li>{{ p.name }} - {{ p.price }} ₾</li>
+          {% empty %}
+          <li>პროდუქტები არ არის</li>
+          {% endfor %}
+        </ul>
+
+      </td>
+      <td valign="top">
+
+        <h2>{{ page_title|default:"პროდუქტები" }}</h2>
+        {% block content %}{% endblock %}
+
+      </td>
+    </tr>
+  </table>
+
+</body>
+</html>

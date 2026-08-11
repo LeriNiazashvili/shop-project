@@ -1,0 +1,41 @@
+{% extends 'store/base.html' %}
+
+{% block title %}{{ page_title }}{% endblock %}
+
+{% block content %}
+
+  {% if selected_category %}
+    <p><a href="{% url 'home' %}">ყველა პროდუქტი</a> / {{ selected_category.name }}</p>
+  {% endif %}
+
+  <p><a href="{% url 'product_create' %}">+ ახალი პროდუქტის დამატება</a></p>
+
+  <table border="1" cellpadding="6" cellspacing="0">
+    <tr>
+      <th>#</th>
+      <th>დასახელება</th>
+      <th>კატეგორია</th>
+      <th>ფასი</th>
+      <th>ფასდაკლება</th>
+      <th>დამატებულია</th>
+      <th></th>
+    </tr>
+    {% for product in products %}
+    <tr>
+      <td>{{ forloop.counter }}</td>
+      <td>{{ product.name }}</td>
+      <td>{{ product.category.name }}</td>
+      <td>{{ product.price }} ₾</td>
+      <td>{% if product.is_discounted %}დიახ{% else %}არა{% endif %}</td>
+      <td>{{ product.created_at|date:"d/m/Y" }}</td>
+      <td>
+        <a href="{% url 'product_update' product.id %}">რედაქტირება</a> |
+        <a href="{% url 'product_delete' product.id %}">წაშლა</a>
+      </td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="7">პროდუქტები არ მოიძებნა</td></tr>
+    {% endfor %}
+  </table>
+
+{% endblock %}
